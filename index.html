@@ -291,7 +291,7 @@
                 .catch(err => { alert('تعذر إرسال الطلب، تحقق من الاتصال.'); console.error(err); })
                 .finally(() => { btn.disabled = false; btn.innerText = "إرسال الطلب وتأكيد الموعد"; });
         }
-        function loginAdmin() { if (document.getElementById('adminPass').value === '1234') { isAdmin = true; document.getElementById('adminBanner').style.display = 'flex'; closeModal('adminLoginModal'); renderProducts(); } else alert('كلمة السر غير صحيحة!'); }
+        function loginAdmin() { if (document.getElementById('adminPass').value === 'ZAHRWI1234') { isAdmin = true; document.getElementById('adminBanner').style.display = 'flex'; closeModal('adminLoginModal'); renderProducts(); } else alert('كلمة السر غير صحيحة!'); }
         function logoutAdmin() { isAdmin = false; document.getElementById('adminBanner').style.display = 'none'; renderProducts(); }
         function previewImage(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { uploadedImgBase64 = ev.target.result; const p = document.getElementById('imgPreview'); p.src = uploadedImgBase64; p.style.display = 'block'; }; r.readAsDataURL(f); }
         function addNewProduct(e) { e.preventDefault(); products.unshift({ id: Date.now(), name: document.getElementById('prodName').value, category: document.getElementById('prodCat').value, price: Number(document.getElementById('prodPrice').value), desc: document.getElementById('prodDesc').value, img: uploadedImgBase64 }); localStorage.setItem('zahraoui_products', JSON.stringify(products)); renderProducts(); e.target.reset(); document.getElementById('imgPreview').style.display = 'none'; closeModal('addProductModal'); alert('تم نشر المنتج!'); }
