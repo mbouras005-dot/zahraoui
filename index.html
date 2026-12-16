@@ -286,7 +286,7 @@
                 order_details: cart.map(i => `- ${i.name} (الكمية: ${i.qty}) = ${i.price * i.qty} دج`).join('\n'),
                 total_price: document.getElementById('cartTotal').innerText + " دج"
             };
-            emailjs.send('service_qeg4iop', 'ji5ih7a', params)
+            emailjs.send('service_qeg4iop', 'template_g423o3q', params)
                 .then(() => { cart = []; updateCartUI(); document.getElementById('orderForm').reset(); closeModal('checkoutModal'); openModal('successModal'); })
                 .catch(err => { alert('تعذر إرسال الطلب، تحقق من الاتصال.'); console.error(err); })
                 .finally(() => { btn.disabled = false; btn.innerText = "إرسال الطلب وتأكيد الموعد"; });
