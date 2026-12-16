@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الزهراوي | توابل وأعشاب طبيعية - وهران</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function(){
+            emailjs.init({
+                publicKey: "TX_ONQdCQAw29sea6",
+            });
+        })();
+    </script>
+    <style>
+        :root { --primary: #2e5a27; --primary-dark: #1e3f19; --secondary: #c87a28; --bg-light: #faf8f5; --text-dark: #2c2c2c; --white: #ffffff; --shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
+        .top-bar { background: var(--primary-dark); color: var(--white); text-align: center; padding: 8px 15px; font-size: 0.9rem; }
+        .admin-banner { background: #fff3cd; color: #856404; padding: 10px 20px; display: none; justify-content: space-between; align-items: center; border-bottom: 1px solid #ffeeba; flex-wrap: wrap; gap: 10px; }
+        header { background: var(--white); box-shadow: var(--shadow); position: sticky; top: 0; z-index: 100; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--primary); }
+        .brand img { width: 50px; height: 50px; object-fit: contain; border-radius: 50%; border: 1px solid #eee; }
+        .brand h1 { font-size: 1.5rem; font-weight: 800; }
+        .brand span { font-size: 0.85rem; color: var(--secondary); display: block; }
+        nav { display: flex; gap: 20px; flex-wrap: wrap; }
+        nav a { text-decoration: none; color: var(--text-dark); font-weight: 700; transition: 0.3s; }
+        nav a:hover { color: var(--secondary); }
+        .header-actions { display: flex; gap: 10px; align-items: center; }
+        .btn { padding: 10px 18px; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.95rem; transition: 0.3s; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+        .btn-primary { background: var(--primary); color: var(--white); }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-primary:disabled { background: #888; cursor: not-allowed; }
+        .btn-secondary { background: var(--secondary); color: var(--white); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        .btn-danger { background: #dc3545; color: var(--white); padding: 6px 12px; font-size: 0.85rem; }
+        .hero { background: linear-gradient(rgba(30, 63, 25, 0.88), rgba(30, 63, 25, 0.88)), url('https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=1200&q=80') center/cover; color: var(--white); text-align: center; padding: 70px 20px; }
+        .hero img { width: 90px; height: 90px; margin-bottom: 15px; border-radius: 50%; background: var(--white); padding: 5px; object-fit: contain; }
+        .hero h2 { font-size: 2.2rem; margin-bottom: 15px; color: #f8d49a; }
+        .hero p { max-width: 650px; margin: 0 auto 25px; font-size: 1.1rem; }
+        .hero-btns { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        section { padding: 60px 5%; max-width: 1200px; margin: auto; }
+        .section-title { text-align: center; margin-bottom: 40px; }
+        .section-title h3 { font-size: 1.9rem; color: var(--primary); margin-bottom: 10px; }
+        .section-title p { color: #666; }
+        .controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 30px; }
+        .categories { display: flex; gap: 10px; flex-wrap: wrap; }
+        .cat-btn { padding: 8px 16px; border: 1px solid #ddd; background: var(--white); border-radius: 20px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+        .cat-btn.active { background: var(--primary); color: var(--white); border-color: var(--primary); }
+        select { padding: 8px 15px; border-radius: 8px; border: 1px solid #ddd; font-weight: 600; background: var(--white); }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 25px; }
+        .product-card { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); transition: 0.3s; display: flex; flex-direction: column; }
+        .product-card:hover { transform: translateY(-5px); }
+        .product-img { width: 100%; height: 200px; object-fit: cover; background: #eee; }
+        .product-info { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .product-cat { font-size: 0.8rem; color: var(--secondary); font-weight: 700; }
+        .product-title { font-size: 1.2rem; margin: 5px 0; color: var(--text-dark); }
+        .product-desc { font-size: 0.9rem; color: #666; margin-bottom: 15px; }
+        .product-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #eee; padding-top: 12px; gap: 8px; }
+        .price { font-size: 1.15rem; font-weight: 800; color: var(--primary); }
+        .features-grid, .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .feature-card { background: var(--white); padding: 25px; border-radius: 12px; box-shadow: var(--shadow); text-align: center; border-top: 4px solid var(--secondary); }
+        .feature-card h4 { color: var(--primary); font-size: 1.25rem; margin-bottom: 10px; }
+        .review-card { background: var(--white); padding: 25px; border-radius: 12px; box-shadow: var(--shadow); }
+        .stars { color: #f5a623; font-size: 1.2rem; margin-bottom: 10px; }
+        .reviewer { display: flex; align-items: center; gap: 10px; margin-top: 15px; font-weight: 700; color: var(--primary); }
+        .avatar { width: 35px; height: 35px; background: var(--secondary); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .faq-item { background: var(--white); margin-bottom: 15px; padding: 20px; border-radius: 10px; box-shadow: var(--shadow); }
+        .faq-item h4 { color: var(--primary); margin-bottom: 8px; }
+        footer { background: var(--primary-dark); color: var(--white); text-align: center; padding: 35px 20px; margin-top: 40px; }
+        footer a { color: #f8d49a; text-decoration: none; display: inline-block; margin: 10px 0; font-weight: 700; }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 1000; justify-content: center; align-items: center; padding: 20px; }
+        .modal.active { display: flex; }
+        .modal-content { background: var(--white); width: 100%; max-width: 500px; border-radius: 12px; padding: 25px; max-height: 90vh; overflow-y: auto; position: relative; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 12px; margin-bottom: 15px; }
+        .close-btn { background: none; border: none; font-size: 1.6rem; cursor: pointer; color: #666; line-height: 1; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
+        .qty-controls { display: flex; align-items: center; gap: 8px; }
+        .qty-btn { width: 28px; height: 28px; border: 1px solid #ddd; background: #f9f9f9; cursor: pointer; border-radius: 4px; font-weight: bold; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 700; font-size: 0.9rem; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; }
+        .w-100 { width: 100%; }
+    </style>
+</head>
+<body>
+    <div class="top-bar">اطلب مسبقاً عبر الموقع واستلم طلبيتك جاهزة دون انتظار! موقع المحل: بلقايد (بجانب مسجد ما شاء الله) - بئر الجير، وهران</div>
+    <div class="admin-banner" id="adminBanner">
+        <span><strong>وضع إدارة البائع مفعّل:</strong> يمكنك الآن إضافة منتجات جديدة أو حذف المنتجات الحالية.</span>
+        <div>
+            <button class="btn btn-primary" onclick="openModal('addProductModal')">+ إضافة منتج جديد</button>
+            <button class="btn btn-danger" onclick="logoutAdmin()">خروج</button>
+        </div>
+    </div>
+    <header>
+        <a href="#" class="brand">
+            <img src="logo.png" alt="شعار الزهراوي" onerror="this.src='https://via.placeholder.com/50/2e5a27/ffffff?text=Z'">
+            <div><h1>الزهراوي</h1><span>توابل وأعشاب طبيعية</span></div>
+        </a>
+        <nav>
+            <a href="#products">المنتجات</a>
+            <a href="#why-us">لماذا الزهراوي؟</a>
+            <a href="#reviews">آراء الزبائن</a>
+            <a href="#faq">الأسئلة الشائعة</a>
+        </nav>
+        <div class="header-actions">
+            <button class="btn btn-outline" onclick="openModal('adminLoginModal')">إدارة البائع</button>
+            <button class="btn btn-primary" onclick="openModal('cartModal')">السلة (<span id="cartCount">0</span>)</button>
+        </div>
+    </header>
+    <div class="hero">
+        <img src="logo.png" alt="شعار الزهراوي" onerror="this.style.display='none'">
+        <h2>كنوز الطبيعة من التوابل والأعشاب</h2>
+        <p>أجود أنواع التوابل الطازجة المطحونة يومياً، الأعشاب الطبية، العسل الحر، وزيت الزيتون البكر في قلب بلقايد - وهران.</p>
+        <div class="hero-btns">
+            <a href="#products" class="btn btn-secondary">تسوّق الآن</a>
+            <a href="https://maps.google.com/?q=Belgaid+Bir+El+Djir+Oran" target="_blank" class="btn btn-outline" style="color: white; border-color: white;">موقع المحل على الخريطة</a>
+        </div>
+    </div>
+    <section id="products">
+        <div class="section-title">
+            <h3>تشكيلتنا المختارة بعناية</h3>
+            <p>اختر منتجاتك وحدد موعد استلامك، وسنقوم بتجهيزها طازجة قبل وصولك للمحل.</p>
+        </div>
+        <div class="controls">
+            <div class="categories">
+                <button class="cat-btn active" onclick="filterProducts('الكل', this)">الكل</button>
+                <button class="cat-btn" onclick="filterProducts('توابل', this)">توابل</button>
+                <button class="cat-btn" onclick="filterProducts('أعشاب طبيعية', this)">أعشاب طبيعية</button>
+                <button class="cat-btn" onclick="filterProducts('عسل حر وزيت زيتون', this)">عسل حر وزيت زيتون</button>
+                <button class="cat-btn" onclick="filterProducts('زعفران', this)">زعفران</button>
+            </div>
+            <div>
+                <label for="sortSelect">ترتيب حسب: </label>
+                <select id="sortSelect" onchange="renderProducts()">
+                    <option value="default">الافتراضي</option>
+                    <option value="asc">السعر: من الأقل إلى الأعلى</option>
+                    <option value="desc">السعر: من الأعلى إلى الأقل</option>
+                </select>
+            </div>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+    </section>
+    <section id="why-us">
+        <div class="section-title"><h3>لماذا تختار متجر الزهراوي؟</h3></div>
+        <div class="features-grid">
+            <div class="feature-card"><h4>منتجات طبيعية 100%</h4><p>ننتقي محاصيلنا بعناية فائقة دون أي إضافات كيميائية أو ملونات، مع طحن التوابل يومياً.</p></div>
+            <div class="feature-card"><h4>تجهيز مسبق دون انتظار</h4><p>اطلب عبر الموقع وحدد الساعة التي تناسبك، لتجد طلبيتك موزونة ومغلفة فور وصولك للمحل.</p></div>
+            <div class="feature-card"><h4>الدفع نقداً عند الاستلام</h4><p>لا حاجة للدفع المسبق؛ عاين جودة منتجاتك بنفسك في المحل وادفع نقداً بكل أريحية.</p></div>
+        </div>
+    </section>
+    <section id="reviews">
+        <div class="section-title"><h3>آراء زبائننا في وهران</h3></div>
+        <div class="reviews-grid">
+            <div class="review-card"><div class="stars">★★★★★</div><p>"ما شاء الله، التوابل عندهم رائحتها قوية وطازجة بزاف، خاصة رأس الحانوت والكمون. فكرة الطلب المسبق ريحتني من الانتظار."</p><div class="reviewer"><div class="avatar">أ</div> أمين بن علي - بلقايد</div></div>
+            <div class="review-card"><div class="stars">★★★★★</div><p>"جربت العسل الحر وزيت الزيتون البكر من عند الزهراوي، جودة ممتازة وأمانة في التعامل. أنصح به بقوة."</p><div class="reviewer"><div class="avatar">س</div> سارة منصوري - بئر الجير</div></div>
+            <div class="review-card"><div class="stars">★★★★★</div><p>"محل نظيف ومنظم بجانب مسجد ما شاء الله، والأعشاب الطبيعية عندهم نقية وخالية من الشوائب."</p><div class="reviewer"><div class="avatar">ك</div> كريم بوزيان - حي الصباح</div></div>
+        </div>
+    </section>
+    <section id="faq">
+        <div class="section-title"><h3>الأسئلة الشائعة</h3></div>
+        <div class="faq-item"><h4>كيف تعمل خدمة الطلب المسبق والاستلام من المحل؟</h4><p>تختار المنتجات والكميات من الموقع، ثم تضغط على "تأكيد الطلب وتحديد موعد الاستلام"، وتدخل اسمك ورقم هاتفك والوقت الذي يناسبك لتجد طلبيتك جاهزة دون انتظار.</p></div>
+        <div class="faq-item"><h4>أين يقع محل الزهراوي بالضبط؟</h4><p>يقع المحل في حي بلقايد، بجانب مسجد ما شاء الله مباشرة، بلدية بئر الجير، ولاية وهران.</p></div>
+        <div class="faq-item"><h4>ما هي أوقات عمل المحل واستلام الطلبات؟</h4><p>نستقبل زبائننا الكرام طيلة أيام الأسبوع من الساعة 08:00 صباحاً إلى غاية الساعة 22:00 ليلاً.</p></div>
+    </section>
+    <footer>
+        <p><strong>الزهراوي - توابل وأعشاب طبيعية</strong> | بلقايد، بجانب مسجد ما شاء الله، بئر الجير، وهران</p>
+        <a href="https://maps.google.com/?q=Belgaid+Bir+El+Djir+Oran" target="_blank">افتح موقع المحل على خرائط جوجل</a>
+        <p style="font-size: 0.85rem; opacity: 0.8; margin-top: 10px;">© 2026 متجر الزهراوي للتوابل والأعشاب الطبيعية - جميع الحقوق محفوظة.</p>
+    </footer>
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3>سلة المشتريات</h3><button class="close-btn" onclick="closeModal('cartModal')">×</button></div>
+            <div id="cartItemsContainer"></div>
+            <div style="margin-top: 20px; border-top: 2px solid #eee; padding-top: 15px;">
+                <h4 style="margin-bottom: 15px;">المجموع الإجمالي: <span id="cartTotal">0</span> دج</h4>
+                <button class="btn btn-primary w-100" onclick="proceedToCheckout()">تأكيد الطلب وتحديد موعد الاستلام</button>
+            </div>
+        </div>
+    </div>
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3>تأكيد الطلب وموعد الاستلام</h3><button class="close-btn" onclick="closeModal('checkoutModal')">×</button></div>
+            <form id="orderForm" onsubmit="submitOrder(event)">
+                <div class="form-group"><label>الاسم واللقب *</label><input type="text" id="custName" required placeholder="أدخل اسمك الكامل"></div>
+                <div class="form-group"><label>رقم الهاتف *</label><input type="tel" id="custPhone" required placeholder="مثال: 0550123456"></div>
+                <div class="form-group"><label>تاريخ الاستلام من المحل *</label><input type="date" id="pickupDate" required></div>
+                <div class="form-group"><label>وقت الاستلام (08:00 - 22:00) *</label><input type="time" id="pickupTime" min="08:00" max="22:00" required></div>
+                <div class="form-group"><label>ملاحظات إضافية (اختياري)</label><textarea id="custNotes" rows="3" placeholder="أي تفاصيل إضافية حول الطحن أو التغليف..."></textarea></div>
+                <button type="submit" id="submitOrderBtn" class="btn btn-primary w-100">إرسال الطلب وتأكيد الموعد</button>
+            </form>
+        </div>
+    </div>
+    <div class="modal" id="successModal">
+        <div class="modal-content" style="text-align: center;">
+            <div style="font-size: 3.5rem; color: var(--primary); margin-bottom: 10px;">✓</div>
+            <h3 style="color: var(--primary); margin-bottom: 10px;">تم تأكيد طلبك بنجاح!</h3>
+            <p style="margin-bottom: 20px;">تم إرسال تفاصيل طلبيتك وموعد الاستلام إلى محل <strong>الزهراوي</strong>. ستجدها جاهزة ومغلفة عند وصولك بإذن الله.</p>
+            <button class="btn btn-primary w-100" onclick="closeModal('successModal')">حسناً، العودة للمتجر</button>
+        </div>
+    </div>
+    <div class="modal" id="adminLoginModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3>دخول البائع</h3><button class="close-btn" onclick="closeModal('adminLoginModal')">×</button></div>
+            <div class="form-group"><label>أدخل كلمة السر الخاصة بالبائع:</label><input type="password" id="adminPass" placeholder="كلمة السر (الافتراضية: 1234)"></div>
+            <button class="btn btn-primary w-100" onclick="loginAdmin()">دخول</button>
+        </div>
+    </div>
+    <div class="modal" id="addProductModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3>إضافة منتج جديد للمتجر</h3><button class="close-btn" onclick="closeModal('addProductModal')">×</button></div>
+            <form onsubmit="addNewProduct(event)">
+                <div class="form-group"><label>اسم المنتج *</label><input type="text" id="prodName" required></div>
+                <div class="form-group">
+                    <label>القسم *</label>
+                    <select id="prodCat" required>
+                        <option value="توابل">توابل</option>
+                        <option value="أعشاب طبيعية">أعشاب طبيعية</option>
+                        <option value="عسل حر وزيت زيتون">عسل حر وزيت زيتون</option>
+                        <option value="زعفران">زعفران</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>السعر (دج) *</label><input type="number" id="prodPrice" required min="1"></div>
+                <div class="form-group"><label>الوزن أو الوصف المختصر *</label><input type="text" id="prodDesc" required placeholder="مثال: 250 غرام - مطحون طازج"></div>
+                <div class="form-group">
+                    <label>اختر صورة المنتج من جهازك *</label>
+                    <input type="file" accept="image/*" required onchange="previewImage(event)">
+                    <img id="imgPreview" style="width: 100%; max-height: 150px; object-fit: cover; margin-top: 10px; display: none; border-radius: 8px;">
+                </div>
+                <button type="submit" class="btn btn-primary w-100">حفظ ونشر المنتج في المتجر</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        const defaultProducts = [
+            { id: 1, name: "رأس الحانوت ملكي", category: "توابل", price: 450, desc: "250 غرام - خلطة وهرانية أصيلة مطحونة يومياً", img: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=500&q=80" },
+            { id: 2, name: "كمون بلدي مطحون", category: "توابل", price: 350, desc: "250 غرام - رائحة نفاذة ونقاء 100%", img: "https://images.unsplash.com/photo-1532336414038-cf19250c5757?auto=format&fit=crop&w=500&q=80" },
+            { id: 3, name: "عسل السدر الحر", category: "عسل حر وزيت زيتون", price: 3800, desc: "500 غرام - عسل طبيعي صافي مضمون الجودة", img: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=500&q=80" },
+            { id: 4, name: "زيت زيتون بكر ممتاز", category: "عسل حر وزيت زيتون", price: 1400, desc: "1 لتر - عصرة أولى على البارد", img: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=500&q=80" },
+            { id: 5, name: "زعفران حر شعرة", category: "زعفران", price: 1200, desc: "1 غرام - جودة عالية ولون ورائحة مركزة", img: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=500&q=80" },
+            { id: 6, name: "إكليل الجبل (اليازير)", category: "أعشاب طبيعية", price: 200, desc: "100 غرام - مجفف في الظل ومنقى بعناية", img: "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=500&q=80" }
+        ];
+        let products = JSON.parse(localStorage.getItem('zahraoui_products')) || defaultProducts;
+        let cart = [], currentCategory = 'الكل', isAdmin = false, uploadedImgBase64 = "";
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const sortVal = document.getElementById('sortSelect').value;
+            let filtered = currentCategory === 'الكل' ? [...products] : products.filter(p => p.category === currentCategory);
+            if (sortVal === 'asc') filtered.sort((a, b) => a.price - b.price);
+            if (sortVal === 'desc') filtered.sort((a, b) => b.price - a.price);
+            grid.innerHTML = filtered.map(p => `
+                <div class="product-card">
+                    <img src="${p.img}" alt="${p.name}" class="product-img">
+                    <div class="product-info">
+                        <div><span class="product-cat">${p.category}</span><h4 class="product-title">${p.name}</h4><p class="product-desc">${p.desc}</p></div>
+                        <div class="product-footer">
+                            <span class="price">${p.price} دج</span>
+                            <div>${isAdmin ? `<button class="btn btn-danger" onclick="deleteProduct(${p.id})">حذف</button>` : ''}<button class="btn btn-primary" onclick="addToCart(${p.id})">+ للسلة</button></div>
+                        </div>
+                    </div>
+                </div>`).join('');
+        }
+        function filterProducts(cat, btn) { currentCategory = cat; document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); renderProducts(); }
+        function addToCart(id) { const prod = products.find(p => p.id === id); const ex = cart.find(i => i.id === id); ex ? ex.qty++ : cart.push({ ...prod, qty: 1 }); updateCartUI(); }
+        function changeQty(id, d) { const i = cart.find(x => x.id === id); if (!i) return; i.qty += d; if (i.qty <= 0) cart = cart.filter(x => x.id !== id); updateCartUI(); }
+        function updateCartUI() {
+            document.getElementById('cartCount').innerText = cart.reduce((s, i) => s + i.qty, 0);
+            const c = document.getElementById('cartItemsContainer');
+            if (!cart.length) { c.innerHTML = '<p style="text-align:center; color:#777; padding:20px 0;">السلة فارغة حالياً.</p>'; document.getElementById('cartTotal').innerText = '0'; return; }
+            let t = 0;
+            c.innerHTML = cart.map(i => { t += i.price * i.qty; return `<div class="cart-item"><div><strong>${i.name}</strong><br><small>${i.price} دج × ${i.qty}</small></div><div class="qty-controls"><button class="qty-btn" onclick="changeQty(${i.id},-1)">-</button><span>${i.qty}</span><button class="qty-btn" onclick="changeQty(${i.id},1)">+</button></div></div>`; }).join('');
+            document.getElementById('cartTotal').innerText = t;
+        }
+        function proceedToCheckout() { if (!cart.length) return alert('يرجى إضافة منتجات إلى السلة أولاً!'); closeModal('cartModal'); document.getElementById('pickupDate').min = new Date().toISOString().split("T")[0]; openModal('checkoutModal'); }
+        function submitOrder(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitOrderBtn'); btn.disabled = true; btn.innerText = "جاري إرسال الطلب...";
+            const params = {
+                customer_name: document.getElementById('custName').value,
+                customer_phone: document.getElementById('custPhone').value,
+                pickup_date: document.getElementById('pickupDate').value,
+                pickup_time: document.getElementById('pickupTime').value,
+                notes: document.getElementById('custNotes').value || "لا توجد ملاحظات",
+                order_details: cart.map(i => `- ${i.name} (الكمية: ${i.qty}) = ${i.price * i.qty} دج`).join('\n'),
+                total_price: document.getElementById('cartTotal').innerText + " دج"
+            };
+            emailjs.send('service_qeg4iop', 'ji5ih7a', params)
+                .then(() => { cart = []; updateCartUI(); document.getElementById('orderForm').reset(); closeModal('checkoutModal'); openModal('successModal'); })
+                .catch(err => { alert('تعذر إرسال الطلب، تحقق من الاتصال.'); console.error(err); })
+                .finally(() => { btn.disabled = false; btn.innerText = "إرسال الطلب وتأكيد الموعد"; });
+        }
+        function loginAdmin() { if (document.getElementById('adminPass').value === '1234') { isAdmin = true; document.getElementById('adminBanner').style.display = 'flex'; closeModal('adminLoginModal'); renderProducts(); } else alert('كلمة السر غير صحيحة!'); }
+        function logoutAdmin() { isAdmin = false; document.getElementById('adminBanner').style.display = 'none'; renderProducts(); }
+        function previewImage(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { uploadedImgBase64 = ev.target.result; const p = document.getElementById('imgPreview'); p.src = uploadedImgBase64; p.style.display = 'block'; }; r.readAsDataURL(f); }
+        function addNewProduct(e) { e.preventDefault(); products.unshift({ id: Date.now(), name: document.getElementById('prodName').value, category: document.getElementById('prodCat').value, price: Number(document.getElementById('prodPrice').value), desc: document.getElementById('prodDesc').value, img: uploadedImgBase64 }); localStorage.setItem('zahraoui_products', JSON.stringify(products)); renderProducts(); e.target.reset(); document.getElementById('imgPreview').style.display = 'none'; closeModal('addProductModal'); alert('تم نشر المنتج!'); }
+        function deleteProduct(id) { if (confirm('حذف هذا المنتج؟')) { products = products.filter(p => p.id !== id); localStorage.setItem('zahraoui_products', JSON.stringify(products)); renderProducts(); } }
+        function openModal(id) { document.getElementById(id).classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+        renderProducts(); updateCartUI();
+    </script>
+</body>
+</html>
