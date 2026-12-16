@@ -288,7 +288,7 @@
             };
             emailjs.send('service_qeg4iop', 'template_g423o3q', params)
                 .then(() => { cart = []; updateCartUI(); document.getElementById('orderForm').reset(); closeModal('checkoutModal'); openModal('successModal'); })
-                .catch(err => { alert('تعذر إرسال الطلب، تحقق من الاتصال.'); console.error(err); })
+                .catch(err => { alert('الخطأ: ' + (err.text || JSON.stringify(err))); })
                 .finally(() => { btn.disabled = false; btn.innerText = "إرسال الطلب وتأكيد الموعد"; });
         }
         function loginAdmin() { if (document.getElementById('adminPass').value === 'ZAHRWI1234') { isAdmin = true; document.getElementById('adminBanner').style.display = 'flex'; closeModal('adminLoginModal'); renderProducts(); } else alert('كلمة السر غير صحيحة!'); }
